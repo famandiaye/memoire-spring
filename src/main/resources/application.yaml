@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: agrisenegal-api
+
+  # Configuration de la base de données MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/agridb?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Configuration JPA & Hibernate pour MySQL
+  jpa:
+    hibernate:
+      ddl-auto: update
+      # CHANGEMENT ICI : Utilisation du dialecte 5.7 pour corriger l'avertissement lié à MySQL 5.5.5
+      dialect: org.hibernate.dialect.MySQL57Dialect
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+
+# --- BLOC DE CONFIGURATION DE SÉCURITÉ JWT ---
+application:
+  security:
+    jwt:
+      # REMPLACER VOTRE_CLÉ_SECRETE_BASE64_ICI avec la valeur sécurisée.
+      secret-key: Q3lTNDRCbm01R2R5NlZzOUtQcWRpNzhaSmxhMDBvREg2d1hMN1FhOVdwMXp3b0d5N0Nwd1B1N0ZJOGVqS21Pdw==
+      # Durée de validité du token JWT en millisecondes (24 heures)
+      expiration: 86400000
